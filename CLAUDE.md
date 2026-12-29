@@ -4,9 +4,12 @@ Connect IQ watch face for the Garmin Forerunner 970 (`fr970`, 454 x 454 round AM
 The owner is not a developer: explain steps in plain English and do the build for him.
 
 ## Status
-The code has never been compiled with Garmin's compiler. It was run through a Monkey C parser and a
-drawing emulator with made-up data (ramp math, weekly totals, settings menu, every screen state,
-always-on burn-in limits). Expect to fix small compile errors on the first build.
+Compiles with SDK 9.3.1 with no errors or warnings at `-l 0`, both as `.prg` and `.iq`, and needed no code fixes.
+That check used a hand-written stand-in for the fr970 device files, so no installable build exists yet: it needs
+Garmin's real device files. Not yet run in the simulator or on a watch. Before that it was only run through a
+Monkey C parser and a drawing emulator with made-up data.
+Stricter type checking (`-l 2`) reports errors in `Week.mc` (`saved[...]`) and many warnings. They come from the
+code being untyped, not from known bugs. Keep `-l 0`.
 
 ## Build
 - Mac: `./build.sh` writes `bin/Ramp.prg`. It creates `developer_key.der` once; never replace or share it.
@@ -26,20 +29,25 @@ always-on burn-in limits). Expect to fix small compile errors on the first build
   `tools/make_fonts.py` regenerates them. Each font holds only the characters it needs: add any new ones there.
 
 ## Building in a cloud session (no computer)
-Not yet tried. What is known:
-- Cloud sessions have Java. Garmin's hosts are not on the default network allowlist: the owner must add
-  `*.garmin.com` to the environment's allowed domains (or choose Full access) before the SDK can download.
-- The SDK and the fr970 device files can be fetched from the command line with the community tool
-  `lindell/connect-iq-sdk-manager-cli`. It needs the owner's Garmin login in `GARMIN_USERNAME` and
-  `GARMIN_PASSWORD`. Ask him to set those himself as environment variables on his cloud environment.
+Tried once: SDK install and compiling work. Garmin login and the device download are not yet tried.
+- Allowed domains needed: `developer.garmin.com`, `sso.garmin.com`, `services.garmin.com`, `api.gcs.garmin.com`.
+  They were added to the owner's Default environment.
+- Install the community tool (Java and Go are already there):
+  `go install github.com/lindell/connect-iq-sdk-manager-cli@latest`. The binary is named
+  `connect-iq-sdk-manager-cli`, in `$(go env GOPATH)/bin`.
+- `agreement view` prints a link and a hash; `agreement accept --agreement-hash=<hash>` accepts. This binds the
+  owner to Garmin's agreement, so get his approval first.
+- `sdk set 9.3.1` downloads the SDK without a login. `sdk current-path --bin` prints the folder holding `monkeyc`.
+- The fr970 device files need a Garmin login: `login`, then `device download --manifest=manifest.xml`. Without them
+  `monkeyc` says "Invalid device id specified: 'fr970'". `login` reads `GARMIN_USERNAME` and `GARMIN_PASSWORD`.
+  Ask the owner to set those himself as environment variables on his cloud environment, start a new session, and
+  delete them after the build (they are stored as plain text). Two-step verification may break this login.
   Never ask for the password in chat and never write it to a file or commit it.
-  Steps from that tool's README: `connect-iq-sdk-manager agreement accept` (if needed), `login`,
-  `sdk set <version>`, add `connect-iq-sdk-manager sdk current-path --bin` to PATH,
-  `device download --manifest=manifest.xml`, then build.
+- The machine is temporary: the SDK, device files and any new key are lost when the session ends.
 - Build both files: `monkeyc -f monkey.jungle -d fr970 -o bin/Ramp.prg -y developer_key.der -l 0 -r` for a USB copy,
   and `monkeyc -f monkey.jungle -e -o bin/Ramp.iq -y developer_key.der -l 0 -r` for a store upload.
-- The developer key must stay the same for every build. Do not commit it to a public repo. In a private repo,
-  ask the owner where he wants it kept before committing it.
+- The developer key must stay the same for every build. This repo is public, so never commit it. No real key
+  exists yet: ask the owner whether he has one before creating it, then send it to him as a file to keep privately.
 
 ## Getting it onto the watch
 - Reliable: copy `Ramp.prg` to `GARMIN/APPS` over USB from a Mac or PC (an iPad cannot do this).
