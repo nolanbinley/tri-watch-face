@@ -8,18 +8,16 @@ import Toybox.WatchUi;
 module Fonts {
     var time;     // Jost 500, 92 px: the time
     var timeThin; // Jost 300, 92 px: the always-on time
-    var f30;      // Barlow Condensed 600: steps, heart rate, row numbers, weather
-    var f28;      // training time and sessions
-    var f24;      // date and targets
-    var f20;      // battery
+    var f40;      // Barlow Condensed 600: row numbers and weather
+    var f32;      // date, steps, heart rate, training time, targets
+    var f26;      // battery and "THIS WEEK"
 
     function load() {
         time = WatchUi.loadResource(Rez.Fonts.Time);
         timeThin = WatchUi.loadResource(Rez.Fonts.TimeThin);
-        f30 = WatchUi.loadResource(Rez.Fonts.F30);
-        f28 = WatchUi.loadResource(Rez.Fonts.F28);
-        f24 = WatchUi.loadResource(Rez.Fonts.F24);
-        f20 = WatchUi.loadResource(Rez.Fonts.F20);
+        f40 = WatchUi.loadResource(Rez.Fonts.F40);
+        f32 = WatchUi.loadResource(Rez.Fonts.F32);
+        f26 = WatchUi.loadResource(Rez.Fonts.F26);
     }
 }
 
@@ -37,6 +35,13 @@ module Draw {
     function commas(n) {
         if (n < 1000) { return n.toString(); }
         return (n / 1000).toString() + "," + (n % 1000).format("%03d");
+    }
+
+    // Short enough to sit beside the time: 9876 -> "9,876", 12345 -> "12.3k"
+    function compact(n) {
+        if (n < 10000) { return commas(n); }
+        if (n >= 100000) { return (n / 1000).toString() + "k"; }
+        return (n / 1000).toString() + "." + (n % 1000 / 100).toString() + "k";
     }
 
     // Minutes after midnight -> "4:58" or "16:58"

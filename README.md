@@ -43,7 +43,7 @@ Ride goal, Swim goal, Lifts a week, Swim units and Ride data.
 - Steps, heart rate, battery, weather and ride distance are read fresh every time the
   watch redraws the face: every second for about ten seconds after you raise your wrist,
   and once a minute otherwise.
-- When you reach the watch's daily step goal, the step count turns green and gains a check mark.
+- When you reach the watch's daily step goal, the step count turns green. From 10,000 steps it is shortened, so 12,345 shows as 12.3k.
 - Weather is what the watch has received from your phone. It shows "no weather yet" until then.
 - Ride distance is Garmin's own weekly cycling total, which also counts rides recorded on a
   Garmin bike computer once Physio TrueUp is on (watch: System > Physio TrueUp).

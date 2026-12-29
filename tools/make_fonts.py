@@ -14,10 +14,9 @@ LOWER = 'abcdefghijklmnopqrstuvwxyz'
 FONTS = [
     ('Time', 'jost', 500, 92, DIGITS + ':'),
     ('TimeThin', 'jost', 300, 92, DIGITS + ':'),
-    ('F30', 'barlow-condensed', 600, 30, DIGITS + ',.%-\u00b0 '),
-    ('F28', 'barlow-condensed', 600, 28, DIGITS + LOWER + ' \u00b7-'),
-    ('F24', 'barlow-condensed', 600, 24, DIGITS + UPPER + LOWER + ' ,/-'),
-    ('F20', 'barlow-condensed', 600, 20, DIGITS + UPPER + ' %-'),
+    ('F40', 'barlow-condensed', 600, 40, DIGITS + ',.%-\u00b0 '),
+    ('F32', 'barlow-condensed', 600, 32, DIGITS + UPPER + LOWER + ' ,./-\u00b7'),
+    ('F26', 'barlow-condensed', 600, 26, DIGITS + UPPER + ' %-'),
 ]
 xml = '<fonts>\n'
 for fid, fam, weight, px, chars in FONTS:

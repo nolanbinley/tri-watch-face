@@ -1,8 +1,7 @@
 <fonts>
     <font id="Time" filename="time.fnt" antialias="true"/>
     <font id="TimeThin" filename="timethin.fnt" antialias="true"/>
-    <font id="F30" filename="f30.fnt" antialias="true"/>
-    <font id="F28" filename="f28.fnt" antialias="true"/>
-    <font id="F24" filename="f24.fnt" antialias="true"/>
-    <font id="F20" filename="f20.fnt" antialias="true"/>
+    <font id="F40" filename="f40.fnt" antialias="true"/>
+    <font id="F32" filename="f32.fnt" antialias="true"/>
+    <font id="F26" filename="f26.fnt" antialias="true"/>
 </fonts>
